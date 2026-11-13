@@ -1,10 +1,31 @@
-# Arquivo principal — `main.dart`
+# CONCEITOS DE DESENVOLVIMENTO — STAR LEVEL
 
-## Finalidade
+Esta página reúne a documentação técnica do aplicativo Star Level desenvolvido em Flutter. O conteúdo explica a finalidade dos arquivos, os principais widgets e comandos utilizados, a organização dos dados e o motivo de cada estrutura ter sido adotada.
+
+## Conteúdo da página
+
+1. [Arquivo principal — `main.dart`](#arquivo-principal-main-dart)
+2. [Modelo de personagem](#modelo-de-personagem)
+3. [Lista de personagens](#lista-de-personagens)
+4. [Página de controles](#página-de-controles)
+5. [Página de curiosidades](#página-de-curiosidades)
+6. [Catálogo de produtos](#catálogo-de-produtos)
+7. [Artigo sobre gamificação](#artigo-sobre-gamificação)
+8. [Página do blog](#página-do-blog)
+9. [Itens coletáveis](#itens-coletáveis)
+10. [Página Sobre e integrantes](#página-sobre-e-integrantes)
+11. [Componente da barra de navegação](#componente-da-barra-de-navegação)
+12. [Componentes e dependências compartilhadas](#componentes-e-dependências-compartilhadas)
+
+---
+
+## Arquivo principal (main dart)
+
+### Finalidade
 
 O arquivo `main.dart` é o ponto de entrada do aplicativo. Ele inicia a execução do Flutter e concentra as configurações gerais da aplicação, como título, tema visual, cor de fundo e tela inicial.
 
-## Código analisado
+### Código analisado
 
 ```dart
 import 'package:flutter/material.dart';
@@ -33,27 +54,27 @@ class BlogApp extends StatelessWidget {
 }
 ```
 
-## Explicação dos comandos e estruturas
+### Explicação dos comandos e estruturas
 
-### Imports
+#### Imports
 
 - `import 'package:flutter/material.dart';` importa os componentes do Material disponibilizados pelo Flutter. É por meio dessa biblioteca que o código utiliza classes como `MaterialApp`, `ThemeData`, `Colors` e `StatelessWidget`.
 - `import 'paginas/blog_page.dart';` importa o arquivo que contém `BlogPage`, a tela definida como inicial. A separação permite manter a interface dessa página fora do arquivo de inicialização.
 
-### Função `main()` e `runApp()`
+#### Função `main()` e `runApp()`
 
 - `void main()` declara a função principal do programa. É o ponto a partir do qual a execução começa.
 - `runApp(const BlogApp())` entrega o widget raiz ao Flutter para que ele monte a interface. Sem essa chamada, o aplicativo não iniciaria sua árvore de widgets.
 - `const BlogApp()` cria a instância do widget como constante, pois sua configuração inicial não precisa ser modificada durante a execução.
 
-### Classe `BlogApp`
+#### Classe `BlogApp`
 
 - `class BlogApp extends StatelessWidget` declara um widget sem estado interno mutável. Essa escolha é adequada porque o arquivo apenas define configurações gerais; não há nele uma informação que precise ser alterada por interação do usuário.
 - `const BlogApp({super.key});` é o construtor da classe. `super.key` encaminha a chave opcional para a classe-base do Flutter, ajudando o framework a identificar widgets na árvore.
 - `@override` indica que o método seguinte substitui uma implementação herdada.
 - `Widget build(BuildContext context)` descreve os widgets que devem compor a interface. O `BuildContext` representa a posição desse widget na árvore e permite acessar informações do ambiente, como tema e tamanho da tela.
 
-### `MaterialApp`
+#### `MaterialApp`
 
 `MaterialApp` configura a estrutura geral de uma aplicação Flutter que utiliza os padrões visuais Material. Neste código, são definidas estas propriedades:
 
@@ -62,29 +83,29 @@ class BlogApp extends StatelessWidget {
 - `theme: ThemeData(...)`: concentra configurações visuais que podem ser compartilhadas pelas telas.
 - `home: BlogPage()`: determina o widget que será exibido como página inicial.
 
-### `ThemeData`
+#### `ThemeData`
 
 - `useMaterial3: true` ativa o padrão Material 3 nos componentes que utilizam esse sistema de design.
 - `scaffoldBackgroundColor: Colors.black` define preto como cor de fundo padrão dos `Scaffold`, salvo quando uma tela informa outra cor.
 - `fontFamily: 'fonte_pixelada_do_undertale_hahaha'` indica a família tipográfica personalizada que o aplicativo pretende utilizar. Para funcionar, a fonte precisa estar corretamente declarada no `pubspec.yaml` e disponível no projeto.
 
-## Por que essa estrutura foi utilizada?
+### Por que essa estrutura foi utilizada?
 
 O arquivo mantém a inicialização e as configurações globais em um único lugar. Isso evita repetir o tema e o título em cada página e permite trocar a tela inicial ou ajustar a aparência geral sem precisar modificar todas as telas.
 
-## Relação com a página inicial
+### Relação com a página inicial
 
-A implementação da tela inicial está documentada em [Página do blog](Blog). A propriedade `home: BlogPage()` faz com que essa tela apareça assim que o aplicativo é iniciado.
+A implementação da tela inicial está documentada em [Página do blog](#pagina-do-blog). A propriedade `home: BlogPage()` faz com que essa tela apareça assim que o aplicativo é iniciado.
 
-# Modelo de personagem
+## Modelo de personagem
 
-## Finalidade
+### Finalidade
 
 O arquivo `personagem.dart` define a estrutura dos dados de cada personagem e fornece uma lista com os personagens apresentados na página `ListaPersonagensPage`.
 
 A separação entre dados e interface permite cadastrar personagens no modelo e deixar a página responsável apenas por montar a apresentação visual.
 
-## Classe `Personagem`
+### Classe `Personagem`
 
 ```dart
 class Personagem {
@@ -110,7 +131,7 @@ class Personagem {
 
 O campo `subtitulo` não possui `required`, portanto pode ser omitido. Isso permite cadastrar personagens que possuem apenas nome e descrição.
 
-## Lista `personagens`
+### Lista `personagens`
 
 ```dart
 const List<Personagem> personagens = [
@@ -127,7 +148,7 @@ A palavra `const` indica que a lista e seus elementos são constantes e não pod
 
 Cada `Personagem(...)` representa um registro. A lista fornecida contém nove personagens: M.Genérico, M.Cliche, M.Obvio, Zé Birulilo, A Veja, Nerd Gamer, Hatsune Miku, Zoiudo e Kinomeko Neilo. Kinomeko Neilo é o registro que preenche o campo opcional `subtitulo`, com o texto em japonês `木野目湖内子`.
 
-## Relação com `ListaPersonagensPage`
+### Relação com `ListaPersonagensPage`
 
 O arquivo da página importa o modelo com:
 
@@ -144,27 +165,27 @@ Depois, percorre a coleção e envia cada registro para `CartaoPersonagem`.
 
 A verificação `if (personagem.subtitulo != null)` na interface evita criar um `Text` vazio para os personagens que não possuem subtítulo. O operador `!` usado depois dessa verificação informa ao Dart que o valor não é nulo naquele ponto.
 
-## Por que essa estrutura foi utilizada?
+### Por que essa estrutura foi utilizada?
 
 O modelo agrupa os dados relacionados a cada personagem em um único objeto, em vez de manter nomes, descrições e subtítulos em listas separadas. Isso reduz o risco de misturar informações de personagens diferentes e facilita a inclusão de novos registros. O campo opcional permite que a interface mostre subtítulos apenas quando eles existem.
 
-# Lista de personagens
+## Lista de personagens
 
-## Finalidade
+### Finalidade
 
 A página `ListaPersonagensPage` apresenta os personagens em sequência. Cada registro mostra o nome, um subtítulo opcional e uma descrição.
 
-## Imports
+### Imports
 
 - `package:flutter/material.dart` fornece os widgets e recursos visuais usados na página.
-- `../modelos/personagem.dart` importa o modelo `Personagem` e a lista `personagens`. A estrutura de dados e os registros estão explicados em [Modelo de personagem](Modelo-Personagem).
+- `../modelos/personagem.dart` importa o modelo `Personagem` e a lista `personagens`. A estrutura de dados e os registros estão explicados em [Modelo de personagem](#modelo-de-personagem).
 - `../componentes/barra_navegacao.dart` importa a barra de navegação compartilhada.
 
-## Widget `ListaPersonagensPage`
+### Widget `ListaPersonagensPage`
 
 A classe estende `StatelessWidget` porque, no trecho fornecido, a tela apenas apresenta uma lista já carregada no código e não altera seu estado em resposta a interações.
 
-### Largura da tela
+#### Largura da tela
 
 ```dart
 final largura = MediaQuery.sizeOf(context).width;
@@ -174,7 +195,7 @@ final largura = MediaQuery.sizeOf(context).width;
 
 Essa escolha adapta o espaçamento ao tamanho da tela, em vez de usar sempre uma margem fixa.
 
-### Estrutura visual
+#### Estrutura visual
 
 - `Scaffold` cria a estrutura base da página.
 - `SingleChildScrollView` permite rolagem vertical quando a lista não cabe na tela.
@@ -185,7 +206,7 @@ Essa escolha adapta o espaçamento ao tamanho da tela, em vez de usar sempre uma
 - `Padding` aplica margens laterais ao título e à área da lista.
 - `Text` exibe o título `LISTA DE PERSONAGENS`, centralizado e estilizado com `TextStyle`.
 
-### Geração dos cartões
+#### Geração dos cartões
 
 ```dart
 List.generate(personagens.length, (index) {
@@ -205,7 +226,7 @@ List.generate(personagens.length, (index) {
 - `CartaoPersonagem(personagem: ...)` envia o objeto ao cartão que desenha seus dados.
 - O operador ternário `condição ? valor1 : valor2` escolhe o espaçamento inferior. O último cartão recebe 24 pixels; os demais recebem 38 pixels. Isso evita um espaço final tão grande quanto os espaços entre os cartões.
 
-## Widget `CartaoPersonagem`
+### Widget `CartaoPersonagem`
 
 Esse widget recebe um objeto `Personagem` e monta sua apresentação.
 
@@ -218,7 +239,7 @@ Esse widget recebe um objeto `Personagem` e monta sua apresentação.
 - `Column` organiza nome, subtítulo e descrição verticalmente.
 - `Text` exibe os campos do modelo e `TextStyle` define a aparência de cada um.
 
-### Subtítulo opcional
+#### Subtítulo opcional
 
 ```dart
 if (personagem.subtitulo != null)
@@ -229,28 +250,28 @@ Esse `if` dentro da lista de filhos é uma condição de coleção do Dart. O wi
 
 O operador `!` afirma que `subtitulo` não é nulo naquele ponto, pois a condição anterior já verificou isso.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 O uso de um modelo `Personagem` permite armazenar os dados separadamente da interface. `List.generate` cria os cartões automaticamente com base na quantidade de elementos, enquanto `CartaoPersonagem` mantém uma apresentação padronizada.
 
-## Observação sobre as imagens
+### Observação sobre as imagens
 
 No código enviado, a área à esquerda do cartão é apenas um `Container` colorido. Não há uma chamada a `Image.asset` nessa parte. Portanto, esta implementação reserva espaço para uma imagem, mas ainda não carrega a imagem do personagem.
 
 
-## Modelo de dados
+### Modelo de dados
 
-Para entender a declaração da classe `Personagem`, seus campos obrigatórios e opcionais e a lista de nove registros, consulte [Modelo de personagem](Modelo-Personagem).
+Para entender a declaração da classe `Personagem`, seus campos obrigatórios e opcionais e a lista de nove registros, consulte [Modelo de personagem](#modelo-de-personagem).
 
-# Página de controles
+## Página de controles
 
-## Finalidade
+### Finalidade
 
 A página `ControlesPage` funciona como um manual de instruções. Ela explica quais teclas e botões são usados para movimentar o personagem, pular, levantar os braços, abrir o menu e interagir com objetos e com a lista de compras.
 
 **Importante:** o código enviado apenas apresenta essas instruções na interface do Flutter. Ele não implementa a movimentação, o pulo, os braços, o menu ou as interações do jogo. A lógica dessas ações precisa estar implementada em outro código, provavelmente no próprio jogo.
 
-## Estrutura geral
+### Estrutura geral
 
 - `ControlesPage extends StatelessWidget` declara uma tela sem estado mutável no trecho fornecido.
 - `Scaffold` fornece a estrutura da página.
@@ -261,7 +282,7 @@ A página `ControlesPage` funciona como um manual de instruções. Ela explica q
 - `Center` centraliza o título `Lista de Controles`.
 - `Padding(padding: EdgeInsets.all(20.0))` cria uma margem interna de 20 pixels em todos os lados do bloco de instruções.
 
-## Organização das instruções
+### Organização das instruções
 
 Cada seção segue um padrão: um `Text` para o nome do controle, um `SizedBox` para espaçamento e outro `Text` para explicar a função. Esse padrão foi escolhido para separar visualmente os assuntos e facilitar a leitura.
 
@@ -276,7 +297,7 @@ As seções presentes são:
 | Interação com objetos | Tecla F para interagir com objetos que possuem essa mecânica. |
 | Lista de compras | Tecla R para abrir a lista de itens necessários para concluir uma fase. |
 
-## Imagens demonstrativas
+### Imagens demonstrativas
 
 As imagens animadas são carregadas com `Image.asset(...)` a partir da pasta `assets/imagens/`.
 
@@ -286,21 +307,21 @@ As imagens animadas são carregadas com `Image.asset(...)` a partir da pasta `as
 - `BoxFit.contain` faz a imagem caber dentro do espaço, preservando sua proporção e evitando cortes.
 - `FilterQuality.none` desativa a suavização da imagem. Essa configuração é útil para imagens em pixel art, pois ajuda a preservar bordas nítidas dos pixels quando a imagem é exibida.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 Uma página de instruções permite que o jogador consulte os comandos sem precisar iniciar o jogo para descobri-los. A separação por seções, os textos diretos e as animações demonstrativas ajudam a tornar os controles mais fáceis de entender.
 
-## Recursos necessários
+### Recursos necessários
 
 Os arquivos `ensinandoBotoes.gif` e `ensinando a pular.gif` precisam existir exatamente nos caminhos informados e estar declarados no `pubspec.yaml`. Nomes com espaços e letras maiúsculas/minúsculas devem corresponder ao nome real do arquivo.
 
-# Página de curiosidades
+## Página de curiosidades
 
-## Finalidade
+### Finalidade
 
 A classe `CuriosidadesPage` apresenta uma lista numerada de informações interessantes sobre personagens, referências e decisões relacionadas ao jogo.
 
-## Lista de textos
+### Lista de textos
 
 Dentro do método `build()`, é declarada uma `List<String>` chamada `curiosidades`. Cada elemento da lista é uma curiosidade armazenada como texto.
 
@@ -308,7 +329,7 @@ Dentro do método `build()`, é declarada uma `List<String>` chamada `curiosidad
 
 Como a lista é declarada dentro de `build()`, ela é criada novamente quando esse método é executado. Para uma lista pequena e estática como a apresentada, isso é simples de entender; se o conteúdo crescer ou precisar ser compartilhado, pode ser interessante movê-la para fora do método ou para um arquivo de dados.
 
-## Estrutura da tela
+### Estrutura da tela
 
 - `Scaffold` fornece a estrutura básica da página.
 - `SingleChildScrollView` permite rolar o conteúdo completo.
@@ -317,7 +338,7 @@ Como a lista é declarada dentro de `build()`, ela é criada novamente quando es
 - `SizedBox(height: 20)` cria espaços entre a navegação, o título e a lista.
 - `Text` exibe o título `Lista de Curiosidades`.
 
-## Construção da lista com `ListView.builder`
+### Construção da lista com `ListView.builder`
 
 ```dart
 ListView.builder(
@@ -346,23 +367,23 @@ ListView.builder(
 - `Padding` aplica margens horizontais e verticais para separar as curiosidades.
 - `curiosidades[index]` recupera o texto correspondente à posição atual.
 
-### Numeração automática
+#### Numeração automática
 
 A expressão `'${index + 1}. ${curiosidades[index]}'` soma 1 ao índice porque o Dart começa a contar as posições a partir de zero, enquanto a numeração apresentada ao usuário começa em 1.
 
 A interpolação `${...}` insere tanto o número quanto o texto da curiosidade na string exibida pelo `Text`.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 `ListView.builder` evita escrever manualmente um widget `Text` para cada curiosidade e permite que a lista seja ampliada apenas adicionando novos textos à coleção. O `SingleChildScrollView` externo mantém a página inteira rolável, enquanto `NeverScrollableScrollPhysics` impede que a lista interna dispute o gesto de rolagem.
 
-# Catálogo de produtos
+## Catálogo de produtos
 
-## Finalidade
+### Finalidade
 
 A página `CatalogoProdutosPage` apresenta uma coleção de produtos fictícios relacionados ao universo do projeto, exibindo o nome, o preço, a descrição e a imagem de cada produto.
 
-## Modelo `Produto`
+### Modelo `Produto`
 
 ```dart
 class Produto {
@@ -387,13 +408,13 @@ A classe `Produto` agrupa em um objeto os dados necessários para montar cada ca
 - `required` exige o preenchimento de todos os campos no construtor.
 - `caminhoImagem` armazena o caminho do arquivo local usado na apresentação do produto.
 
-## Lista `produtos`
+### Lista `produtos`
 
 A `const List<Produto> produtos` contém os cadastros dos produtos. Cada objeto informa seu nome e caminho de imagem. No código enviado, `descricao` e `preco` estão vazios (`''`) em todos os registros.
 
 Como a lista é `const`, ela e seus elementos são constantes em tempo de compilação. Isso é adequado para um catálogo estático, cujos dados não são alterados durante a execução.
 
-## Página `CatalogoProdutosPage`
+### Página `CatalogoProdutosPage`
 
 A página estende `StatelessWidget`, pois apenas exibe os dados da lista.
 
@@ -405,7 +426,7 @@ A página estende `StatelessWidget`, pois apenas exibe os dados da lista.
 - `Text` mostra o título da seção.
 - `Padding` cria margens laterais e separação entre os cartões.
 
-### Criação dos cartões a partir dos dados
+#### Criação dos cartões a partir dos dados
 
 ```dart
 produtos.map((produto) {
@@ -418,7 +439,7 @@ produtos.map((produto) {
 
 `map()` percorre a lista e transforma cada `Produto` em um widget `_CartaoProduto`. `toList()` converte os resultados em uma lista que pode ser usada na propriedade `children` da `Column`.
 
-## Widget `_CartaoProduto`
+### Widget `_CartaoProduto`
 
 O sublinhado no início do nome indica que esse widget é privado ao arquivo. Ele recebe um produto obrigatório e apresenta seus dados.
 
@@ -433,27 +454,27 @@ O sublinhado no início do nome indica que esse widget é privado ao arquivo. El
 - `Column` organiza nome, preço e descrição verticalmente.
 - `Text` apresenta os valores recebidos do objeto `Produto`.
 
-### Tratamento de erro da imagem
+#### Tratamento de erro da imagem
 
 A propriedade `errorBuilder` define o que será exibido caso a imagem não seja carregada. Nesse caso, o código mostra um `Container` escuro com o ícone `Icons.image_not_supported`.
 
 Esse recurso é importante porque evita que a ausência de um arquivo de imagem resulte em um espaço sem explicação visual.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 A separação entre modelo, lista de produtos e cartão visual facilita a manutenção. Para inserir um produto, basta acrescentar um objeto à lista; o `map()` cria automaticamente o cartão correspondente.
 
-## Ponto a completar
+### Ponto a completar
 
 Como os campos `preco` e `descricao` estão vazios nos registros enviados, os `Text` correspondentes são criados, mas não exibem conteúdo visível. A equipe pode preencher esses campos ou condicionar a exibição dos widgets para que espaços vazios não apareçam no cartão.
 
-# Artigo sobre gamificação
+## Artigo sobre gamificação
 
-## Finalidade
+### Finalidade
 
-A classe `ArtigoGamificacaoPage` apresenta um artigo explicativo sobre o conceito de gamificação e sua relação com o projeto Star Level. A tela é aberta pelo botão localizado no bloco de notícias da [página do blog](Blog).
+A classe `ArtigoGamificacaoPage` apresenta um artigo explicativo sobre o conceito de gamificação e sua relação com o projeto Star Level. A tela é aberta pelo botão localizado no bloco de notícias da [página do blog](#página-do-blog).
 
-## Importações
+### Importações
 
 ```dart
 import 'package:flutter/material.dart';
@@ -463,13 +484,13 @@ import '../componentes/barra_navegacao.dart';
 - `material.dart` fornece os widgets usados para estruturar e formatar a tela.
 - `barra_navegacao.dart` permite inserir o componente de navegação compartilhado.
 
-## Classe `ArtigoGamificacaoPage`
+### Classe `ArtigoGamificacaoPage`
 
 A classe estende `StatelessWidget` porque o artigo é composto por conteúdo estático. O construtor `const ArtigoGamificacaoPage({super.key})` permite instanciar a página como constante e encaminha a chave opcional à classe-base.
 
 O método `build(BuildContext context)` retorna a árvore de widgets que forma a página.
 
-## Estrutura da página
+### Estrutura da página
 
 - `Scaffold` cria a estrutura básica da tela.
 - `backgroundColor: Colors.black` define o fundo preto.
@@ -481,7 +502,7 @@ O método `build(BuildContext context)` retorna a árvore de widgets que forma a
 - Outra `Column`, alinhada ao início, agrupa título, data e parágrafos do artigo.
 - `SizedBox` cria separações verticais entre os elementos.
 
-## Conteúdo e hierarquia visual
+### Conteúdo e hierarquia visual
 
 O título `Afinal, o que é gamificação?` recebe tamanho de fonte 26 e negrito para indicar o assunto principal. A data `Outubro de 2026` aparece em roxo, com tamanho 14 e peso seminegrito (`FontWeight.w600`).
 
@@ -495,23 +516,23 @@ Os parágrafos usam `TextStyle` com cor `Colors.white70`, tamanho 14 e `height: 
 
 Os textos estão escritos diretamente nos widgets `Text`, em vez de serem carregados de um arquivo ou banco de dados. Isso é suficiente para um artigo fixo e curto, mas uma área de publicação com muitos artigos poderia utilizar modelos de dados e uma fonte de conteúdo separada.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 A página mantém o artigo independente do blog, facilitando sua leitura e organização. O uso de uma coluna, margens e espaçamentos cria uma hierarquia clara: primeiro o título, depois a data e, por fim, o corpo do texto. O `SingleChildScrollView` garante que todo o conteúdo continue acessível em telas menores.
 
-## Navegação
+### Navegação
 
 A tela recebe o visitante por meio de `Navigator.push` chamado no botão do blog. Como essa navegação adiciona uma rota à pilha, a tela anterior permanece disponível para o comando de voltar da plataforma.
 
-# Página do blog
+## Página do blog
 
-## Finalidade
+### Finalidade
 
 A página `BlogPage` apresenta uma linha do tempo com etapas do desenvolvimento do projeto Star Level. Também contém um bloco de destaque que direciona o visitante para um artigo sobre gamificação.
 
 Ela é a tela inicial do aplicativo, pois o arquivo `main.dart` define `BlogPage()` na propriedade `home` do `MaterialApp`.
 
-## Imports
+### Imports
 
 ```dart
 import 'package:flutter/material.dart';
@@ -523,7 +544,7 @@ import 'artigo_gamificacao_page.dart';
 - `barra_navegacao.dart` permite reutilizar a barra de navegação no topo da página.
 - `artigo_gamificacao_page.dart` importa a tela que será aberta quando o visitante clicar no botão do artigo.
 
-## Classe `BlogPage`
+### Classe `BlogPage`
 
 ```dart
 class BlogPage extends StatelessWidget {
@@ -534,7 +555,7 @@ A classe estende `StatelessWidget` porque o conteúdo apresentado é estático: 
 
 O método `build(BuildContext context)` descreve a interface que o Flutter deve montar.
 
-## Estrutura geral da tela
+### Estrutura geral da tela
 
 - `Scaffold` fornece a estrutura básica da página. `backgroundColor: Colors.black` define o fundo preto.
 - `SingleChildScrollView` permite rolar o conteúdo verticalmente caso ele seja maior que a área visível.
@@ -544,7 +565,7 @@ O método `build(BuildContext context)` descreve a interface que o Flutter deve 
 - `SizedBox(height: ...)` cria espaços verticais entre a barra, o título, os registros da linha do tempo e o bloco final.
 - `Padding` com `EdgeInsets.symmetric(horizontal: 24)` cria margens laterais para o conteúdo do blog.
 
-## Linha do tempo do desenvolvimento
+### Linha do tempo do desenvolvimento
 
 A página possui quatro conjuntos de textos, cada um formado por título, data e descrição:
 
@@ -555,7 +576,7 @@ A página possui quatro conjuntos de textos, cada um formado por título, data e
 
 Os registros foram escritos diretamente no `build()`, com widgets `Text` e espaçadores `SizedBox`. Por isso, são conteúdos estáticos, e a ordem de apresentação corresponde à ordem em que aparecem no código. As datas também são textos fixos, não datas geradas automaticamente.
 
-### Formatação dos textos
+#### Formatação dos textos
 
 Cada `Text` recebe um `TextStyle` para controlar a aparência:
 
@@ -567,7 +588,7 @@ Cada `Text` recebe um `TextStyle` para controlar a aparência:
 
 A cor `Color(0xFFB800E5)` é usada nas datas para manter a identidade visual roxa do aplicativo. O prefixo `0xFF` representa o canal alfa totalmente opaco no valor ARGB.
 
-## Bloco de destaque de notícias e artigos
+### Bloco de destaque de notícias e artigos
 
 Um `Container` agrupa o título, a explicação, o botão e os ícones de redes sociais. Ele utiliza:
 
@@ -579,7 +600,7 @@ Um `Container` agrupa o título, a explicação, o botão e os ícones de redes 
 
 O fundo `Color(0xFF0A0A23)` foi escolhido para manter a aparência escura e retrô do site.
 
-## Botão que abre o artigo
+### Botão que abre o artigo
 
 O botão utiliza `OutlinedButton`, escolhido por apresentar uma borda em vez de um preenchimento sólido. Seu estilo é configurado com `OutlinedButton.styleFrom(...)`:
 
@@ -589,7 +610,7 @@ O botão utiliza `OutlinedButton`, escolhido por apresentar uma borda em vez de 
 
 O conteúdo do botão é uma `Column` com dois textos: a identificação `STAR LEVEL / TCC` e o destaque `O QUE É GAMIFICAÇÃO?`. O texto amarelo serve para chamar atenção para o tema do artigo.
 
-### Navegação com `Navigator.push`
+#### Navegação com `Navigator.push`
 
 ```dart
 onPressed: () {
@@ -604,7 +625,7 @@ onPressed: () {
 
 Quando o botão é pressionado, `onPressed` executa a função. `Navigator.push` coloca uma nova rota sobre a rota atual, e `MaterialPageRoute` define a transição para `ArtigoGamificacaoPage`. O `context` identifica a posição da tela na árvore de widgets e permite localizar o navegador. Como foi usado `push`, a página do blog permanece na pilha de navegação e pode ser reencontrada ao voltar.
 
-## Imagens decorativas de redes sociais
+### Imagens decorativas de redes sociais
 
 O rodapé do bloco utiliza `Row` para posicionar duas imagens lado a lado. Cada imagem fica dentro de um `Container` com borda e cantos arredondados e é carregada com `Image.asset`.
 
@@ -612,23 +633,23 @@ O rodapé do bloco utiliza `Row` para posicionar duas imagens lado a lado. Cada 
 
 **Importante:** no código enviado, os logotipos do Bluesky e do X são apenas imagens decorativas. Eles não estão envolvidos por `InkWell`, `GestureDetector` ou outro controle com ação de clique, portanto não abrem as redes sociais.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 A página reúne atualizações do desenvolvimento em uma sequência simples de ler, mantém a navegação padronizada com o componente compartilhado e oferece um caminho direto para um conteúdo complementar sobre gamificação. Os widgets de layout separam visualmente os registros e o bloco de destaque sem exigir uma estrutura de dados dinâmica para esse conteúdo fixo.
 
-## Relação com outros arquivos
+### Relação com outros arquivos
 
-- A tela é inicializada em [Main](Main).
-- A barra superior é explicada em [Barra de navegação](Barra-de-Navegacao).
-- O botão do bloco especial abre [Artigo sobre gamificação](Artigo-Gamificacao).
+- A tela é inicializada em [Arquivo principal](#arquivo-principal-main-dart).
+- A barra superior é explicada em [Barra de navegação](#componente-da-barra-de-navegacao).
+- O botão do bloco especial abre [Artigo sobre gamificação](#artigo-sobre-gamificacao).
 
-# Itens coletáveis
+## Itens coletáveis
 
-## Finalidade
+### Finalidade
 
 A página `ItensColetaveisPage` apresenta os objetos coletáveis do jogo, mostrando o nome, a descrição, a qualidade e uma imagem de cada item.
 
-## Modelo `ItemColetavel`
+### Modelo `ItemColetavel`
 
 ```dart
 class ItemColetavel {
@@ -652,13 +673,13 @@ A classe funciona como um modelo de dados. Cada objeto reúne as quatro informa�
 - `const ItemColetavel(...)` permite construir objetos constantes.
 - `required` exige que todos os campos sejam informados. Diferentemente do modelo `Integrante`, não há campo opcional neste modelo.
 
-## Lista `itensColetaveis`
+### Lista `itensColetaveis`
 
 A lista contém os objetos `ItemColetavel` cadastrados. Cada elemento informa nome, descrição, qualidade e caminho da imagem.
 
 O tipo foi declarado como `final List<ItemColetavel>`. Isso impede que a variável `itensColetaveis` passe a apontar para outra lista, mas **não torna a lista imutável**: seus elementos ainda poderiam ser adicionados ou removidos. Como os dados mostrados são estáticos no código fornecido, uma lista `const` também seria uma opção caso não exista intenção de modificá-la durante a execução.
 
-## Página `ItensColetaveisPage`
+### Página `ItensColetaveisPage`
 
 A classe estende `StatelessWidget`, pois o trecho não possui estado mutável. Os itens são apresentados a partir da lista declarada no arquivo.
 
@@ -671,7 +692,7 @@ A classe estende `StatelessWidget`, pois o trecho não possui estado mutável. O
 - `Text` apresenta o título da seção.
 - `Padding` cria margens laterais e espaçamento inferior nos cartões.
 
-### Transformação da lista em cartões
+#### Transformação da lista em cartões
 
 ```dart
 itensColetaveis.map((item) {
@@ -684,11 +705,11 @@ itensColetaveis.map((item) {
 
 `map()` percorre a lista e transforma cada item em um cartão. `item` é o elemento atual. `toList()` transforma o resultado em uma lista de widgets para ser usada em `Column.children`.
 
-## Widget `_CartaoItemColetavel`
+### Widget `_CartaoItemColetavel`
 
 O sublinhado inicial indica que o widget é privado ao arquivo. Ele recebe um `ItemColetavel` obrigatório e monta o cartão de apresentação.
 
-### Cartão e layout
+#### Cartão e layout
 
 - `Container` agrupa o conteúdo e aplica preenchimento interno.
 - `BoxDecoration` define o fundo cinza-escuro, os cantos arredondados e a borda roxa.
@@ -699,7 +720,7 @@ O sublinhado inicial indica que o widget é privado ao arquivo. Ele recebe um `I
 - `Expanded` faz a coluna de informações usar o espaço restante da linha.
 - `Column` empilha nome, qualidade e descrição.
 
-### Carregamento e tratamento de erro da imagem
+#### Carregamento e tratamento de erro da imagem
 
 ```dart
 Image.asset(
@@ -727,7 +748,7 @@ Image.asset(
 
 Esse tratamento evita que uma imagem ausente deixe o cartão sem qualquer indicação visual do problema.
 
-### Qualidade do item
+#### Qualidade do item
 
 A qualidade é exibida em um `Container` menor, com fundo roxo translúcido, borda e cantos arredondados. A expressão:
 
@@ -739,17 +760,17 @@ usa interpolação de strings (`${...}`) para inserir o valor do objeto no texto
 
 `Color(0xFFB800E5).withOpacity(0.2)` cria uma versão da cor roxa com 20% de opacidade para o fundo do marcador.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 O modelo concentra os dados de cada item, e o cartão reutilizável garante que todos sejam exibidos no mesmo padrão. O uso de `map()` torna simples ampliar a lista: novos itens podem ser incluídos nos dados e serão apresentados automaticamente.
 
-# Página Sobre e integrantes
+## Página Sobre e integrantes
 
-## Finalidade
+### Finalidade
 
 A página `SobrePage` apresenta a empresa fictícia/equipe **Star Level**, um texto institucional e os integrantes do TCC, incluindo nome, função, descrição e imagem.
 
-## Modelo de dados: `Integrante`
+### Modelo de dados: `Integrante`
 
 ```dart
 class Integrante {
@@ -774,13 +795,13 @@ class Integrante {
 - `const Integrante(...)` permite criar objetos constantes quando todos os valores são conhecidos antecipadamente.
 - `required` exige que `nome`, `cargo` e `descricao` sejam informados ao criar um integrante. `caminhoImagem` é opcional porque não possui `required`.
 
-## Lista `integrantes`
+### Lista `integrantes`
 
 A lista `const List<Integrante> integrantes` reúne os objetos que serão exibidos na página. Cada chamada a `Integrante(...)` cadastra uma pessoa com seus dados.
 
 A lista foi utilizada para separar o conteúdo dos elementos visuais. Para adicionar ou remover uma pessoa, basta alterar os dados da lista, sem criar manualmente um cartão novo para cada integrante.
 
-## Construção da página: `SobrePage`
+### Construção da página: `SobrePage`
 
 - `class SobrePage extends StatelessWidget` define a página como um widget sem estado mutável próprio. O conteúdo apresentado é estático no código fornecido.
 - `Scaffold` fornece a estrutura básica de uma tela Flutter.
@@ -793,7 +814,7 @@ A lista foi utilizada para separar o conteúdo dos elementos visuais. Para adici
 - `textAlign: TextAlign.center` centraliza os títulos.
 - `TextStyle` concentra propriedades de formatação, como cor, tamanho, peso da fonte e altura entre linhas.
 
-## Cartão do texto institucional
+### Cartão do texto institucional
 
 O `Padding` aplica margens internas/externas ao conteúdo, conforme o widget em que é colocado. `EdgeInsets.symmetric(horizontal: 20)` aplica espaçamento horizontal igual nos dois lados.
 
@@ -807,7 +828,7 @@ O `Container` agrupa o texto e permite configurar dimensões, espaçamento e dec
 
 O texto usa `\n\n` para separar parágrafos. Isso mantém o conteúdo em um único widget `Text`, mas cria intervalos visuais entre os trechos.
 
-## Exibição da lista de integrantes
+### Exibição da lista de integrantes
 
 ```dart
 integrantes.map((integrante) {
@@ -826,7 +847,7 @@ integrantes.map((integrante) {
 
 Essa abordagem evita repetir o mesmo bloco de interface para cada pessoa e mantém todos os cartões com a mesma estrutura.
 
-## Widget `_CartaoIntegrante`
+### Widget `_CartaoIntegrante`
 
 O sublinhado inicial em `_CartaoIntegrante` indica que a classe é privada à biblioteca/arquivo Dart em que foi declarada. Ela foi separada da página principal para que a construção de cada cartão fique isolada e reutilizável dentro desse arquivo.
 
@@ -837,7 +858,7 @@ O sublinhado inicial em `_CartaoIntegrante` indica que a classe é privada à bi
 - `CrossAxisAlignment.start` alinha os filhos no início do eixo vertical, deixando a imagem e os textos alinhados pelo topo.
 - `Expanded` permite que a coluna de textos ocupe o espaço restante da linha, evitando que ela ultrapasse a largura disponível.
 
-### Imagem opcional e operador `!`
+#### Imagem opcional e operador `!`
 
 A expressão `integrante.caminhoImagem != null` verifica se existe um caminho de imagem.
 
@@ -848,23 +869,23 @@ A expressão `integrante.caminhoImagem != null` verifica se existe um caminho de
 
 Os textos usam as propriedades do objeto recebido (`integrante.nome`, `integrante.cargo` e `integrante.descricao`), de modo que o mesmo cartão atende a todos os integrantes.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 O modelo `Integrante` organiza os dados; a lista centraliza os cadastros; e `_CartaoIntegrante` padroniza a apresentação. Isso reduz repetição e facilita atualizar as informações da equipe.
 
-## Recursos necessários
+### Recursos necessários
 
 Os caminhos em `caminhoImagem` apontam para arquivos locais. As imagens precisam existir nos caminhos indicados e as pastas correspondentes precisam estar declaradas como assets no `pubspec.yaml`.
 
-# Componente da barra de navegação
+## Componente da barra de navegação
 
-## Finalidade
+### Finalidade
 
 O arquivo `barra_navegacao.dart` define o widget reutilizável `BarraNavegacao`. Ele apresenta a navegação superior do aplicativo Star Level e permite acessar o blog, páginas relacionadas ao jogo, o catálogo e a página Sobre.
 
 O componente é reutilizado por várias páginas. Isso evita implementar um menu diferente em cada tela e mantém a navegação visualmente consistente.
 
-## Imports
+### Imports
 
 ```dart
 import 'package:flutter/material.dart';
@@ -879,7 +900,7 @@ import '../paginas/blog_page.dart';
 
 O primeiro import disponibiliza os widgets e recursos do Material. Os demais importam as páginas que podem ser abertas pela barra. A classe precisa conhecer essas telas para criar suas instâncias nas funções de navegação.
 
-## Widget `BarraNavegacao`
+### Widget `BarraNavegacao`
 
 A classe estende `StatelessWidget` porque, no código fornecido, a barra não mantém estado próprio: ela apenas apresenta opções e responde aos eventos de toque chamando o navegador.
 
@@ -893,7 +914,7 @@ No método `build()`:
 - `Spacer()` ocupa o espaço livre antes dos links, empurrando o conjunto de opções para a direita.
 - `SizedBox(width: 15)` cria separação horizontal entre os elementos.
 
-## Link Blog com `InkWell`
+### Link Blog com `InkWell`
 
 ```dart
 InkWell(
@@ -911,7 +932,7 @@ InkWell(
 
 Foi usado `pushReplacement` em vez de `push` para não manter a tela anterior na pilha de navegação quando o usuário troca de seção pelo menu. Isso evita acumular várias páginas de navegação como se cada troca fosse uma nova etapa independente.
 
-## Menu suspenso Jogos
+### Menu suspenso Jogos
 
 O menu é implementado com `PopupMenuButton<String>`. O tipo `String` indica que cada opção selecionável retorna um texto identificador.
 
@@ -923,7 +944,7 @@ Propriedades principais:
 - `itemBuilder` constrói as opções que aparecem quando o menu é aberto.
 - `onSelected` recebe o identificador da opção escolhida e chama `_navegarPara(context, value)`.
 
-### Itens do menu
+#### Itens do menu
 
 O `itemBuilder` retorna uma lista de `PopupMenuEntry<String>`:
 
@@ -941,7 +962,7 @@ O `itemBuilder` retorna uma lista de `PopupMenuEntry<String>`:
 
 `Padding` com `EdgeInsets.only(left: 12.0)` recua os textos das opções, criando uma hierarquia visual em relação ao cabeçalho.
 
-## Função `_navegarPara`
+### Função `_navegarPara`
 
 ```dart
 void _navegarPara(BuildContext context, String value) {
@@ -976,17 +997,17 @@ A função recebe o `BuildContext` necessário para navegar e o `String value` q
 
 O uso de `const` ao criar as páginas é possível porque as classes correspondentes possuem construtores constantes e não recebem dados variáveis nesse momento.
 
-## Link Sobre
+### Link Sobre
 
 Assim como o link Blog, o link Sobre está dentro de um `InkWell`. Ao ser clicado, executa `Navigator.pushReplacement` e apresenta `SobrePage`.
 
-## Texto Produtos: observação importante
+### Texto Produtos: observação importante
 
 O código contém `const _LinkNavegacao(texto: 'Produtos')`, mas esse widget não está dentro de `InkWell` e não possui `onTap`. Portanto, ele aparece visualmente na barra, porém **não navega para o catálogo quando clicado**. O catálogo pode ser acessado pela opção `Catálogo de Produtos` do menu suspenso Jogos, que envia o valor `produtos`.
 
 Se a intenção for fazer o link superior também abrir o catálogo, será necessário envolvê-lo em um controle interativo e configurar a navegação correspondente.
 
-## Widget privado `_LinkNavegacao`
+### Widget privado `_LinkNavegacao`
 
 ```dart
 class _LinkNavegacao extends StatelessWidget {
@@ -1003,19 +1024,19 @@ O sublinhado no início do nome indica que a classe é privada à biblioteca Dar
 
 Esse pequeno widget evita repetir a mesma configuração de fonte e cor nos diferentes itens da barra.
 
-## Por que essa implementação foi utilizada?
+### Por que essa implementação foi utilizada?
 
 A barra centraliza o acesso às páginas mais importantes e é compartilhada por diferentes telas. `PopupMenuButton` agrupa as páginas relacionadas ao jogo sem ocupar espaço com todos os links ao mesmo tempo. `InkWell` fornece áreas clicáveis, enquanto `Navigator` e `MaterialPageRoute` realizam a troca de telas.
 
-## Observação de arquitetura
+### Observação de arquitetura
 
 `BarraNavegacao` importa `BlogPage`, e `BlogPage` também importa `BarraNavegacao`. Isso cria uma dependência nos dois sentidos entre os arquivos. O Dart permite organizar bibliotecas com imports relacionados, mas esse acoplamento pode dificultar a manutenção. Em uma evolução do projeto, uma configuração centralizada de rotas ou uma camada própria de navegação pode reduzir essa dependência direta.
 
-# Componentes e dependências compartilhadas
+## Componentes e dependências compartilhadas
 
 Esta página reúne componentes e modelos utilizados por mais de uma tela, além de registrar como os arquivos se relacionam.
 
-## Barra de navegação
+### Barra de navegação
 
 As páginas incluem o componente com:
 
@@ -1023,9 +1044,9 @@ As páginas incluem o componente com:
 const BarraNavegacao()
 ```
 
-O código-fonte de `BarraNavegacao` foi disponibilizado e está documentado em [Componente da barra de navegação](Barra-de-Navegacao). Ele utiliza `PopupMenuButton`, `InkWell` e `Navigator` para permitir a troca entre as páginas. A reutilização evita duplicar o menu em cada tela.
+O código-fonte de `BarraNavegacao` foi disponibilizado e está documentado em [Componente da barra de navegação](#componente-da-barra-de-navegacao). Ele utiliza `PopupMenuButton`, `InkWell` e `Navigator` para permitir a troca entre as páginas. A reutilização evita duplicar o menu em cada tela.
 
-## Modelo `Personagem`
+### Modelo `Personagem`
 
 A lista de personagens importa:
 
@@ -1033,13 +1054,13 @@ A lista de personagens importa:
 import '../modelos/personagem.dart';
 ```
 
-O modelo declara os campos `nome`, `descricao` e `subtitulo` (opcional), além da lista constante `personagens`. Consulte [Modelo de personagem](Modelo-Personagem) para a explicação completa.
+O modelo declara os campos `nome`, `descricao` e `subtitulo` (opcional), além da lista constante `personagens`. Consulte [Modelo de personagem](#modelo-de-personagem) para a explicação completa.
 
-## Blog e artigo
+### Blog e artigo
 
-`BlogPage` é definido como a tela inicial no `main.dart`. A página do blog utiliza a barra de navegação e contém um botão que abre `ArtigoGamificacaoPage` por meio de `Navigator.push`. Consulte [Página do blog](Blog) e [Artigo sobre gamificação](Artigo-Gamificacao).
+`BlogPage` é definido como a tela inicial no `main.dart`. A página do blog utiliza a barra de navegação e contém um botão que abre `ArtigoGamificacaoPage` por meio de `Navigator.push`. Consulte [Página do blog](#pagina-do-blog) e [Artigo sobre gamificação](#artigo-sobre-gamificacao).
 
-## Assets
+### Assets
 
 Os códigos utilizam imagens locais com `Image.asset(...)` e uma fonte personalizada na configuração do tema.
 
@@ -1052,11 +1073,11 @@ Para que esses recursos funcionem:
 
 Algumas imagens possuem tratamento de falha com `errorBuilder`; outras são carregadas diretamente. A documentação de cada página indica quando esse tratamento aparece.
 
-## Imports relativos
+### Imports relativos
 
 Os imports iniciados por `../` partem da pasta do arquivo atual e sobem um nível antes de entrar na pasta indicada. Por exemplo, uma página dentro de `paginas/` utiliza `../componentes/` para acessar os componentes e `../modelos/` para acessar os modelos.
 
-## Organização sugerida
+### Organização sugerida
 
 A árvore abaixo é uma referência construída com base nos caminhos e nomes dos arquivos apresentados. Confirme os nomes reais no repositório antes de usar esta estrutura como inventário definitivo.
 
@@ -1077,3 +1098,11 @@ lib/
 └── modelos/
     └── personagem.dart
 ```
+
+---
+
+## Considerações finais
+
+A estrutura documentada separa a inicialização do aplicativo, os modelos de dados, os componentes reutilizáveis e as páginas responsáveis por apresentar as informações. Essa organização facilita a leitura do código, reduz a repetição de elementos visuais e torna mais simples manter ou ampliar o projeto.
+
+As explicações foram elaboradas com base nos trechos de código apresentados pela equipe. Arquivos não fornecidos integralmente, como configurações completas do `pubspec.yaml` ou a implementação interna do jogo, não são descritos como se tivessem sido analisados.
