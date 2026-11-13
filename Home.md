@@ -17,8 +17,6 @@ Esta Wiki apresenta a organização do código, a função de cada arquivo e os 
 - [Página de controles](Controles)
 - [Catálogo de produtos](Catalogo-de-Produtos)
 - [Barra de navegação](Barra-de-Navegacao)
-- [Componentes e dependências compartilhadas](Componentes-e-Dependencias)
-- [Observações técnicas e manutenção](Observacoes-Tecnicas)
 
 ## Tecnologias utilizadas
 
