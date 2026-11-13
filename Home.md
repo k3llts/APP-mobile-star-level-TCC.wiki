@@ -6,17 +6,7 @@ Esta Wiki apresenta a organização do código, a função de cada arquivo e os 
 
 ## Conteúdo
 
-- [Arquivo principal — main.dart](Main)
-- [Página do blog](Blog)
-- [Artigo sobre gamificação](Artigo-Gamificacao)
-- [Página Sobre e integrantes](Pagina-Sobre)
-- [Lista de personagens](Lista-de-Personagens)
-- [Modelo de personagem](Modelo-Personagem)
-- [Itens coletáveis](Itens-Coletaveis)
-- [Página de curiosidades](Curiosidades)
-- [Página de controles](Controles)
-- [Catálogo de produtos](Catalogo-de-Produtos)
-- [Barra de navegação](Barra-de-Navegacao)
+
 
 ## Tecnologias utilizadas
 
