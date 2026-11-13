@@ -6,7 +6,6 @@ Esta Wiki apresenta a organização do código, a função de cada arquivo e os 
 
 ## Conteúdo
 
-- [Visão geral e organização do projeto](Visao-Geral)
 - [Arquivo principal — main.dart](Main)
 - [Página do blog](Blog)
 - [Artigo sobre gamificação](Artigo-Gamificacao)
