@@ -74,4 +74,4 @@ O arquivo mantém a inicialização e as configurações globais em um único lu
 
 ## Relação com a página inicial
 
-A implementação da tela inicial está documentada em [Página do blog](Blog). A propriedade `home: BlogPage()` faz com que essa tela apareça assim que o aplicativo é iniciado.
+A implementação da tela inicial está documentada em [Página do blog](Pagina-Blog). A propriedade `home: BlogPage()` faz com que essa tela apareça assim que o aplicativo é iniciado.
