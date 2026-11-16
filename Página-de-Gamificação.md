@@ -38,9 +38,3 @@ O widget recebe dois parâmetros obrigatórios:
 - `conteudo`: texto principal da seção.
 
 Ele retorna um `Container` com fundo cinza-escuro, borda roxa e cantos arredondados. Dentro dele, utiliza `Column`, `Text` e `Divider` para organizar o título e o conteúdo.
-
-## Observações sobre o conteúdo
-
-Os textos são constantes declaradas no próprio arquivo. A página não consulta uma fonte externa nem implementa as mecânicas do jogo.
-
-O nome da plataforma parceira aparece com grafias diferentes no próprio código (como “Sakkola” e “Sakolla”). Recomenda-se padronizar essa grafia no conteúdo Dart. A narrativa atual menciona **Nala** como personagem relacionada a Timmy.
