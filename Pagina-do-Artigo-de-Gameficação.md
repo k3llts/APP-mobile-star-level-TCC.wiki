@@ -2,7 +2,7 @@
 
 ## Finalidade
 
-A classe `ArtigoGamificacaoPage` apresenta um artigo explicativo sobre o conceito de gamificação e sua relação com o projeto Star Level. A tela é aberta pelo botão localizado no bloco de notícias da [página do blog](Página-Blog).
+A classe `ArtigoGamificacaoPage` apresenta um artigo explicativo sobre o conceito de gamificação e sua relação com o projeto Star Level. A tela é aberta pelo botão localizado no bloco de notícias da [página do blog](Página Blog).
 
 ## Importações
 
