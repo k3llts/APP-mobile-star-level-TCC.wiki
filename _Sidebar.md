@@ -16,6 +16,7 @@
 - [04.03 — Lista de Personagens](Página-Lista-de-Personagens)
 - [04.04 — Página de Curiosidades](Página-de-Curiosidades)
 - [04.05 — Página Blog](Pagina-Blog)
+- [04.06 — Página do Artigo de Gamificação]()
 - [04.06 — Página de Gamificação](Página-de-Gamificação)
 - [04.07 — Página de Controles](Página-de-controles)
 - [04.08 — Página Newsletter](Página-Newsletter)
