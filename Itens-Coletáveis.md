@@ -4,6 +4,8 @@
 
 A página `ItensColetaveisPage` apresenta os objetos coletáveis do jogo, mostrando o nome, a descrição, a qualidade e uma imagem de cada item.
 
+<img width="499" height="570" alt="Captura de tela 2026-11-17 202228" src="https://github.com/user-attachments/assets/e6ac4979-1b1e-4512-b26a-ef048ed3b35d" />
+
 ## Modelo `ItemColetavel`
 
 ```dart
