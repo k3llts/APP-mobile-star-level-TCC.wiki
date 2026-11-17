@@ -4,6 +4,12 @@
 
 A página `ControlesPage` funciona como um manual de instruções. Ela explica quais teclas e botões são usados para movimentar o personagem, pular, levantar os braços, abrir o menu e interagir com objetos e com a lista de compras.
 
+***
+
+<img width="497" height="629" alt="Captura de tela 2026-11-17 203940" src="https://github.com/user-attachments/assets/f55091e0-ddf6-4a24-945a-d0b3f58f5a75" />
+
+***
+
 **Importante:** o código enviado apenas apresenta essas instruções na interface do Flutter. Ele não implementa a movimentação, o pulo, os braços, o menu ou as interações do jogo. A lógica dessas ações precisa estar implementada em outro código, provavelmente no próprio jogo.
 
 ## Estrutura geral
