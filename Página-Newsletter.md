@@ -4,6 +4,12 @@
 
 O arquivo `paginas/newsletter_page.dart` define `NewsletterPage`, uma tela com formulário para coletar informações de demonstração sobre o interesse do visitante em receber novidades do projeto.
 
+***
+
+<img width="494" height="638" alt="Captura de tela 2026-11-17 204046" src="https://github.com/user-attachments/assets/2eda69c5-f8df-44e3-a9dc-0a1c5f450e7d" />
+
+***
+
 A página é aberta pelo botão de mailing list localizado no final da [[Pagina Blog]].
 
 ## Importações
@@ -63,6 +69,12 @@ Quando o visitante aciona “ENVIAR”, o método verifica `_formKey.currentStat
 3. Converte o objeto para `Map` com `toJson()` e adiciona o resultado a `_registrosJson` por meio de `setState()`.
 4. Abre um `Dialog` que apresenta o JSON da inscrição usando `toJsonString()`.
 5. Ao fechar o diálogo, limpa os campos de nome, e-mail e comida favorita.
+
+***
+
+<img width="467" height="371" alt="Captura de tela 2026-11-17 204335" src="https://github.com/user-attachments/assets/0d794999-549e-4739-9d4e-b6b86c13f211" />
+
+***
 
 ## Limitação importante: não há envio real
 
