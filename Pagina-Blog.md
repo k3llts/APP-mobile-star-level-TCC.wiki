@@ -6,7 +6,19 @@ A classe BlogPage é responsável por apresentar o blog de desenvolvimento do pr
 
 A página reúne atualizações sobre o desenvolvimento do aplicativo e do jogo, apresentando informações sobre a arquitetura do projeto, implementação de controles, modelagem 3D, integração com Unity e melhorias na interface.
 
+***
+
+<img width="494" height="592" alt="Captura de tela 2026-11-17 203519" src="https://github.com/user-attachments/assets/f7b752aa-9f12-4161-b8da-e750392939e8" />
+
+***
+
 Além disso, disponibiliza uma seção de artigos especiais sobre tecnologia e gamificação, com acesso à página do artigo sobre gamificação, e uma área de inscrição na newsletter para que os usuários possam receber novidades por e-mail.
+
+***
+
+<img width="485" height="596" alt="Captura de tela 2026-11-17 203526" src="https://github.com/user-attachments/assets/1684f38b-c3a8-477f-9d9b-1446670c3b6a" />
+
+***
 
 ## Importações
 
