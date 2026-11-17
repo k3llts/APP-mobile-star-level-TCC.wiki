@@ -4,6 +4,24 @@
 
 A página `SobrePage` apresenta a empresa fictícia/equipe **Star Level**, um texto institucional e os integrantes do TCC, incluindo nome, função, descrição e imagem.
 
+<img width="490" height="633" alt="Captura de tela 2026-11-17 202739" src="https://github.com/user-attachments/assets/2c8320b4-faf6-4e9b-9001-625201a42daa" />
+
+***
+
+<img width="492" height="200" alt="Captura de tela 2026-11-17 203001" src="https://github.com/user-attachments/assets/090fa731-1ed2-423f-b0fa-4d57a3959c62" />
+
+***
+
+<img width="474" height="177" alt="Captura de tela 2026-11-17 203007" src="https://github.com/user-attachments/assets/08ef38d6-07df-4d8d-a5e8-508416c75483" />
+
+***
+
+<img width="481" height="150" alt="Captura de tela 2026-11-17 203014" src="https://github.com/user-attachments/assets/90625584-0076-490d-83b7-fdcfda6300c5" />
+
+***
+
+<img width="474" height="156" alt="Captura de tela 2026-11-17 203019" src="https://github.com/user-attachments/assets/b61726cc-61f5-44de-b6f6-82e7b8780552" />
+
 ## Modelo de dados: `Integrante`
 
 ```dart
