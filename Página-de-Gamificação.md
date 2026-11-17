@@ -4,6 +4,12 @@
 
 O arquivo `paginas/gamificacao_page.dart` define `GamificacaoPage`, uma página informativa sobre o jogo **Timmy: Build Your Dates** e a proposta de gamificação do projeto. Ela é acessada pela opção “Gamificação” do menu “Jogos” em [[Barra de Navegação]].
 
+***
+
+<img width="496" height="636" alt="Captura de tela 2026-11-17 203838" src="https://github.com/user-attachments/assets/ea3cb428-711c-4e52-ac5c-04e3c0f20b1f" />
+
+***
+
 Esta página é diferente de `ArtigoGamificacaoPage`: a página de gamificação apresenta o projeto e a narrativa do jogo; o artigo apresenta uma explicação geral do conceito de gamificação.
 
 ## Importações e classe
