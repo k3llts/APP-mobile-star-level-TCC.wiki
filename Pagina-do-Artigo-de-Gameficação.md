@@ -4,6 +4,12 @@
 
 A classe `ArtigoGamificacaoPage` apresenta um artigo explicativo sobre o conceito de gamificação e sua relação com o projeto Star Level. A tela é aberta pelo botão localizado no bloco de notícias da [página do blog](Pagina-Blog).
 
+***
+
+<img width="496" height="556" alt="Captura de tela 2026-11-17 203725" src="https://github.com/user-attachments/assets/439a9295-50e8-418e-ae0e-2f5b2ab16f24" />
+
+***
+
 ## Importações
 
 ```dart
