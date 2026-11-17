@@ -4,6 +4,12 @@
 
 O arquivo `paginas/lista_personagens_page.dart` define `ListaPersonagensPage`, uma página que apresenta os personagens principais cadastrados no aplicativo, mostrando nome, subtítulo opcional, descrição e imagem.
 
+<img width="494" height="586" alt="Captura de tela 2026-11-17 203352" src="https://github.com/user-attachments/assets/dccc0284-6f68-4155-a688-0378ae332499" />
+
+***
+
+<img width="463" height="225" alt="Captura de tela 2026-11-17 203400" src="https://github.com/user-attachments/assets/062aec52-83f4-4139-a12b-b76d3f408d62" />
+
 ## Modelo `Personagem`
 
 A classe `Personagem` está declarada no próprio arquivo `lista_personagens_page.dart`. **Ela não está em `lib/modelos/personagem.dart` no código enviado.**
