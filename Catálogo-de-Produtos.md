@@ -4,6 +4,8 @@
 
 A página `CatalogoProdutosPage` apresenta uma coleção de produtos fictícios relacionados ao universo do projeto, exibindo o nome, o preço, a descrição e a imagem de cada produto.
 
+<img width="492" height="565" alt="Captura de tela 2026-11-17 203259" src="https://github.com/user-attachments/assets/3f7225f8-5388-4ea1-9283-41d26497e806" />
+
 ## Modelo `Produto`
 
 ```dart
