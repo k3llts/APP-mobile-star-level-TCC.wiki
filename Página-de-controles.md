@@ -35,8 +35,7 @@ As seções presentes são:
 | Pulo | Tecla Espaço, condicionado ao contato do jogador com o chão. |
 | Braços | Botões esquerdo e direito do mouse para levantar os braços e alcançar objetos ou escalar obstáculos. |
 | Menu | Tecla ESC para abrir o menu, com opções de configurações, retorno ao jogo e retorno ao título. |
-| Interação com objetos | Tecla F para interagir com objetos que possuem essa mecânica. |
-| Lista de compras | Tecla R para abrir a lista de itens necessários para concluir uma fase. |
+| Lista de compras | Tecla E para abrir a lista de itens necessários para concluir uma fase. |
 
 ## Imagens demonstrativas
 
