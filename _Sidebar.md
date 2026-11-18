@@ -1,5 +1,6 @@
 ## 01 — Apresentação
 - [Introdução](Introdução)
+- [Diagrama de Classes](Diagrama-de-Classes)
 
 ## 02 — Estrutura do Projeto
 - [Main](Main)
