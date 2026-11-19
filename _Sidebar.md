@@ -21,3 +21,4 @@
 - [04.07 — Página de Gamificação](Página-de-Gamificação)
 - [04.08 — Página de Controles](Página-de-controles)
 - [04.09 — Página Newsletter](Página-Newsletter)
+- [04.10 — Página de Fases](Página-de-Fases)
