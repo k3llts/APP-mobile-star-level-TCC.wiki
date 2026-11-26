@@ -4,11 +4,31 @@
 
 A página `ControlesPage` funciona como um manual de instruções. Ela explica quais teclas e botões são usados para movimentar o personagem, pular, levantar os braços, abrir o menu e interagir com objetos e com a lista de compras.
 
+<img width="478" height="364" alt="Captura de tela 2026-11-26 174257" src="https://github.com/user-attachments/assets/b8bf2b48-2a67-4305-ba49-49b769db2aad" />
+
+
 ***
 
-<img width="497" height="629" alt="Captura de tela 2026-11-17 203940" src="https://github.com/user-attachments/assets/f55091e0-ddf6-4a24-945a-d0b3f58f5a75" />
+
+<img width="478" height="364" alt="Captura de tela 2026-11-26 174257" src="https://github.com/user-attachments/assets/0a37772d-17d8-41c9-b235-
+2459da481564" />
 
 ***
+
+<img width="477" height="245" alt="Captura de tela 2026-11-26 174304" src="https://github.com/user-attachments/assets/f1d0acd2-f2e8-4913-87c0-8727bad7ffd4" />
+
+***
+
+<img width="474" height="356" alt="Captura de tela 2026-11-26 174311" src="https://github.com/user-attachments/assets/41f3f5e2-c1de-4745-b0fd-e5440201f9a4" />
+
+***
+
+<img width="479" height="380" alt="Captura de tela 2026-11-26 174318" src="https://github.com/user-attachments/assets/94f4c1ec-a28b-4518-92c1-653f6ab2adcc" />
+
+***
+
+<img width="481" height="120" alt="Captura de tela 2026-11-26 174323" src="https://github.com/user-attachments/assets/ffcc7623-d4eb-4008-82eb-b0a7cf787aef" />
+
 
 **Importante:** o código enviado apenas apresenta essas instruções na interface do Flutter. Ele não implementa a movimentação, o pulo, os braços, o menu ou as interações do jogo. A lógica dessas ações precisa estar implementada em outro código, provavelmente no próprio jogo.
 
