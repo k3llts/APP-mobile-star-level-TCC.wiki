@@ -8,6 +8,20 @@ Atualmente, são apresentadas três fases: **A Caça aos Ovos**, relacionada à 
 
 As imagens podem ser selecionadas para abrir uma visualização ampliada, permitindo também aumentar e movimentar a imagem.
 
+***
+
+<img width="480" height="510" alt="Captura de tela 2026-11-26 173446" src="https://github.com/user-attachments/assets/e2873b40-cf41-4ddb-a54e-998af9aa3356" />
+
+***
+
+<img width="472" height="506" alt="Captura de tela 2026-11-26 173456" src="https://github.com/user-attachments/assets/e92fc098-a8db-45b9-9387-de7bda5b7e53" />
+
+***
+
+<img width="477" height="546" alt="Captura de tela 2026-11-26 173504" src="https://github.com/user-attachments/assets/a0dfc4ea-7982-47b7-96dd-f67a0eb304cf" />
+
+***
+
 ## Imports
 
 - `package:flutter/material.dart` fornece os widgets, componentes visuais, recursos de layout e funcionalidades utilizadas na página.
