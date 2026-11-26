@@ -4,6 +4,9 @@
 
 A classe `CuriosidadesPage` apresenta uma lista numerada de informações interessantes sobre personagens, referências e decisões relacionadas ao jogo.
 
+<img width="491" height="623" alt="image" src="https://github.com/user-attachments/assets/10f2a0f8-bb3d-4523-ad8a-6d7b99a52111" />
+
+
 ## Lista de textos
 
 Dentro do método `build()`, é declarada uma `List<String>` chamada `curiosidades`. Cada elemento da lista é uma curiosidade armazenada como texto.
