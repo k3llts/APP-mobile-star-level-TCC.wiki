@@ -4,7 +4,13 @@
 
 A página `SobrePage` apresenta a empresa fictícia/equipe **Star Level**, um texto institucional e os integrantes do TCC, incluindo nome, função, descrição e imagem.
 
-<img width="490" height="633" alt="Captura de tela 2026-11-17 202739" src="https://github.com/user-attachments/assets/2c8320b4-faf6-4e9b-9001-625201a42daa" />
+***
+
+<img width="490" height="627" alt="Captura de tela 2026-11-26 173745" src="https://github.com/user-attachments/assets/aeae4b0d-d2f4-4f9b-a6ec-ab31013b55d8" />
+
+***
+
+<img width="472" height="215" alt="Captura de tela 2026-11-26 173759" src="https://github.com/user-attachments/assets/fb78413c-2182-4176-9d74-a5de3e6c1348" />
 
 ***
 
